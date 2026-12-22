@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOS Animais Peçonhentos: hospitais com soro antiofídico</title>
+  <meta name="description" content="Encontre hospitais com soro antiofídico mais próximos da sua cidade, segundo as listas do Ministério da Saúde.">
+  <meta name="theme-color" content="#b3131b">
+  <link rel="icon" href="icone-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="samu" href="tel:192">Emergência? Ligue 192 (SAMU)</a>
+
+  <header class="topo">
+    <h1>Onde tem soro antiofídico</h1>
+    <p>Hospitais e unidades de saúde com soro para picada de cobra em todo o Brasil, segundo o Ministério da Saúde.</p>
+  </header>
+
+  <main>
+    <form id="busca" class="busca" role="search">
+      <fieldset>
+        <legend>Qual animal picou?</legend>
+        <div class="animais">
+          <label><input type="radio" name="animal" value="cobra" checked><span>🐍 Cobra</span></label>
+          <label><input type="radio" name="animal" value="escorpiao"><span>🦂 Escorpião</span></label>
+          <label><input type="radio" name="animal" value="aranha"><span>🕷️ Aranha</span></label>
+          <label><input type="radio" name="animal" value="lagarta"><span>🐛 Lagarta</span></label>
+        </div>
+      </fieldset>
+      <div class="campo" id="campo-especie">
+        <label for="especie">Qual cobra? (se souber)</label>
+        <select id="especie">
+          <option value="">Não sei</option>
+          <option value="botropico">Jararaca, urutu, jararacuçu</option>
+          <option value="crotalico">Cascavel</option>
+          <option value="elapidico">Coral-verdadeira</option>
+          <option value="laquetico">Surucucu-pico-de-jaca</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="cidade">Em que cidade você está?</label>
+        <input id="cidade" type="search" autocomplete="off" placeholder="Digite e escolha na lista">
+        <ul id="sugestoes" class="sugestoes" aria-label="Cidades encontradas" hidden></ul>
+        <button id="gps" type="button" class="secundario">Usar minha localização</button>
+        <p id="aviso-local" class="nota" role="status">Sua localização é usada só no seu aparelho e não é enviada ao site.</p>
+      </div>
+      <details>
+        <summary>Buscar por estado ou nome do hospital</summary>
+        <div class="campo">
+          <label for="uf">Estado</label>
+          <select id="uf"><option value="">Todos</option></select>
+        </div>
+        <div class="campo">
+          <label for="texto">Município ou hospital</label>
+          <input id="texto" type="search" autocomplete="off" placeholder="Ex.: Petrópolis">
+        </div>
+      </details>
+    </form>
+
+    <p class="confirme"><strong>Ligue antes ou durante o trajeto</strong> para confirmar se há soro. Os estoques mudam e a lista não mostra a quantidade disponível agora.</p>
+
+    <section aria-label="Resultados">
+      <p id="resumo" role="status"></p>
+      <div id="lista"></div>
+      <button id="mais" type="button" hidden>Mostrar mais</button>
+    </section>
+
+    <section class="socorros">
+      <h2>Enquanto o atendimento não chega</h2>
+      <div class="colunas">
+        <div>
+          <h3>Faça</h3>
+          <ul>
+            <li>Mantenha a pessoa em repouso até chegar ao pronto-socorro.</li>
+            <li>Se foi em um braço ou perna, mantenha essa parte elevada.</li>
+            <li>Retire anéis, pulseiras e calçados apertados.</li>
+            <li>Lave o local com água e sabão, se isso não atrasar o atendimento.</li>
+            <li>Se já tiver uma foto do animal, mostre à equipe de saúde.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Não faça</h3>
+          <ul>
+            <li>Não amarre o local nem use torniquete.</li>
+            <li>Não corte, queime, esprema nem tente sugar a peçonha.</li>
+            <li>Não faça curativo nem aplique álcool, pó de café, terra ou folhas.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fonte">Fonte: <a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos">Ministério da Saúde, acidentes por animais peçonhentos</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Dados das <a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/hospitais-de-referencia/hospitais-de-referencia-para-atendimento">listas de hospitais de referência do Ministério da Saúde</a>, atualizadas em 24 e 27 de julho de 2026. Posição das cidades: IBGE, Localidades do Brasil 2022.</p>
+    <p>Site informativo e independente, sem vínculo com o Ministério da Saúde. Não substitui atendimento médico.</p>
+  </footer>
+
+  <script src="cidades.js"></script>
+  <script src="dados.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
