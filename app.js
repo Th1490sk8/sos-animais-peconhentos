@@ -181,14 +181,20 @@ $('cidade').addEventListener('input', (e) => {
 });
 $('gps').addEventListener('click', () => {
   const aviso = $('aviso-local');
-  const falhou = 'Não foi possível obter sua localização. Digite sua cidade acima.';
-  if (!navigator.geolocation) { aviso.textContent = falhou; return; }
+  const falhou = (motivo) => { aviso.textContent = `Digite sua cidade acima para continuar. ${motivo}`; };
+  if (!navigator.geolocation || !window.isSecureContext) { falhou('Este navegador não permite usar a localização nesta página.'); return; }
   aviso.textContent = 'Obtendo sua localização…';
   navigator.geolocation.getCurrentPosition(({ coords }) => {
     $('cidade').value = '';
     aviso.textContent = 'Usando a localização do seu aparelho.';
     definirOrigem({ nome: 'você', uf: '', lat: coords.latitude, lon: coords.longitude });
-  }, () => { aviso.textContent = falhou; }, { timeout: 15000, maximumAge: 300000 });
+  }, (erro) => {
+    // 1: permissão negada; 2: posição indisponível; 3: demorou demais
+    falhou({
+      1: 'A localização está bloqueada. Para usar, permita a localização para este site no navegador e confira se ela está ligada nas configurações do aparelho.',
+      2: 'O aparelho não informou a localização. Confira se ela está ligada nas configurações do celular ou do Windows.',
+    }[erro.code] || 'A localização demorou demais para responder. Você pode tentar de novo.');
+  }, { timeout: 15000, maximumAge: 300000 });
 });
 $('busca').addEventListener('input', reiniciar);
 $('busca').addEventListener('submit', (e) => { e.preventDefault(); if (!$('sugestoes').hidden) { $('sugestoes').querySelector('button').click(); return; } $('resumo').scrollIntoView({ behavior: 'smooth' }); });
